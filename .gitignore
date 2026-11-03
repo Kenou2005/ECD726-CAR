@@ -1,0 +1,40 @@
+# Colcon outputs and Python caches.
+/build/
+/install/
+/log/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/*.egg-info/
+.coverage
+htmlcov/
+
+# Third-party checkout; restore the exact revision with fetch_dependencies.py.
+/src/vesc/
+
+# Local controller exports, firmware images and generated presentation media.
+/backups/
+/firmware/
+/artifacts/
+*.bak
+*.orig
+*~
+
+# Rebuild Foxglove packages from the tracked extension source.
+/dashboards/*.foxe
+/dashboards/*.zip
+**/node_modules/
+
+# Recordings, local configuration and credentials.
+*.mcap
+*.bag
+*.db3
+*.db3-shm
+*.db3-wal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db

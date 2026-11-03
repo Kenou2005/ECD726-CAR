@@ -1,0 +1,9 @@
+{
+  "repositories": {
+    "vesc": {
+      "type": "git",
+      "url": "https://github.com/f1tenth/vesc.git",
+      "version": "153998df8545fe1781b975df88e411b4e71d4bfe"
+    }
+  }
+}

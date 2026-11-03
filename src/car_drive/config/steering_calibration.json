@@ -1,0 +1,11 @@
+{
+  "center": 0.5,
+  "left": 0.0,
+  "right": 1.0,
+  "calibrated": true,
+  "verified_date": "2026-10-14",
+  "verification": "User observed straight center and smooth slow ROS sweeps to both endpoints with front wheels lifted",
+  "servo_model": "Closest visual match is Traxxas 2075X; exact label not confirmed",
+  "power": "All three wires directly to VESC; 5 V / 1 A accessory supply; loaded steering unverified",
+  "angle_calibrated": false
+}

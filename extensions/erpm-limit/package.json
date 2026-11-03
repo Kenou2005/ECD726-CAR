@@ -1,0 +1,11 @@
+{
+  "name": "erpm-limit",
+  "publisher": "waterway",
+  "version": "0.2.0",
+  "displayName": "Motor ERPM Limit and Keyboard Drive",
+  "description": "Shared ERPM limit slider and focused WASD/arrow keyboard driving for the guarded car dashboard.",
+  "main": "extension.js",
+  "license": "Apache-2.0",
+  "files": ["extension.js"],
+  "scripts": {"test": "node --test test/*.test.cjs"}
+}

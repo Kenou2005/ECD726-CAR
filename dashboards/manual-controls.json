@@ -1,0 +1,175 @@
+{
+  "configById": {
+    "Publish!enable": {
+      "topicName": "/manual/enable_request",
+      "datatype": "std_msgs/msg/Bool",
+      "value": "{\"data\": true}",
+      "advancedView": false,
+      "buttonText": "ENABLE MANUAL",
+      "buttonTooltip": "ENABLE MANUAL",
+      "buttonColor": "#2e7d32"
+    },
+    "Publish!disable": {
+      "topicName": "/manual/enable_request",
+      "datatype": "std_msgs/msg/Bool",
+      "value": "{\"data\": false}",
+      "advancedView": false,
+      "buttonText": "DISABLE",
+      "buttonTooltip": "DISABLE",
+      "buttonColor": "#a16a00"
+    },
+    "Publish!stop": {
+      "topicName": "/drive/stop",
+      "datatype": "std_msgs/msg/Bool",
+      "value": "{\"data\": true}",
+      "advancedView": false,
+      "buttonText": "STOP \u2022 coast + centre",
+      "buttonTooltip": "STOP \u2022 coast + centre",
+      "buttonColor": "#c62828"
+    },
+    "Publish!reset": {
+      "topicName": "/manual/reset_stop_request",
+      "datatype": "std_msgs/msg/Bool",
+      "value": "{\"data\": true}",
+      "advancedView": false,
+      "buttonText": "RESET STOP",
+      "buttonTooltip": "RESET STOP",
+      "buttonColor": "#5e35b1"
+    },
+    "Teleop!manual": {
+      "topic": "/manual/teleop",
+      "publishRate": 10,
+      "autoSendStopOnRelease": true,
+      "upButton": {
+        "field": "linear-x",
+        "value": 1.0
+      },
+      "downButton": {
+        "field": "linear-x",
+        "value": -1.0
+      },
+      "leftButton": {
+        "field": "angular-z",
+        "value": 0.5
+      },
+      "rightButton": {
+        "field": "angular-z",
+        "value": -0.5
+      },
+      "stopButton": {
+        "field": "linear-x",
+        "value": 0
+      }
+    },
+    "RawMessages!manual": {
+      "topicPath": "/manual/status",
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessage": true
+    },
+    "RawMessages!drive": {
+      "topicPath": "/drive/status",
+      "showFullMessage": true
+    },
+    "Image!color": {
+      "topic": "/dashboard/color/h264",
+      "cameraInfoTopic": "",
+      "mode": "fit",
+      "rotation": 0,
+      "flipHorizontal": false,
+      "flipVertical": false
+    },
+    "Publish!left": {
+      "topicName": "/manual/steering_target",
+      "datatype": "std_msgs/msg/Float64",
+      "value": "{\"data\": 1.0}",
+      "advancedView": false,
+      "buttonText": "STEER LEFT",
+      "buttonTooltip": "Select steering, then hold forward. Release forward to stop and centre.",
+      "buttonColor": "#1565c0"
+    },
+    "Publish!center": {
+      "topicName": "/manual/steering_target",
+      "datatype": "std_msgs/msg/Float64",
+      "value": "{\"data\": 0.0}",
+      "advancedView": false,
+      "buttonText": "STRAIGHT",
+      "buttonTooltip": "Select steering, then hold forward. Release forward to stop and centre.",
+      "buttonColor": "#1565c0"
+    },
+    "Publish!right": {
+      "topicName": "/manual/steering_target",
+      "datatype": "std_msgs/msg/Float64",
+      "value": "{\"data\": -1.0}",
+      "advancedView": false,
+      "buttonText": "STEER RIGHT",
+      "buttonTooltip": "Select steering, then hold forward. Release forward to stop and centre.",
+      "buttonColor": "#1565c0"
+    },
+    "erpm-limit.Motor ERPM Limit!motor-limit": {},
+    "erpm-limit.Keyboard Drive!keyboard": {}
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "linkedGlobalVariables": [],
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "direction": "column",
+    "first": {
+      "direction": "row",
+      "first": "Publish!enable",
+      "second": {
+        "direction": "row",
+        "first": "Publish!disable",
+        "second": {
+          "direction": "row",
+          "first": "Publish!stop",
+          "second": "Publish!reset",
+          "splitPercentage": 50
+        },
+        "splitPercentage": 33.333
+      },
+      "splitPercentage": 25
+    },
+    "second": {
+      "direction": "column",
+      "first": {
+        "direction": "row",
+        "first": "Publish!left",
+        "second": {
+          "direction": "row",
+          "first": "Publish!center",
+          "second": "Publish!right",
+          "splitPercentage": 50
+        },
+        "splitPercentage": 33.333
+      },
+      "second": {
+        "direction": "row",
+        "first": {
+          "direction": "column",
+          "first": "erpm-limit.Motor ERPM Limit!motor-limit",
+          "second": "erpm-limit.Keyboard Drive!keyboard",
+          "splitPercentage": 35
+        },
+        "second": {
+          "direction": "column",
+          "first": "Image!color",
+          "second": {
+            "direction": "row",
+            "first": "RawMessages!manual",
+            "second": "RawMessages!drive",
+            "splitPercentage": 50
+          },
+          "splitPercentage": 55
+        },
+        "splitPercentage": 40
+      },
+      "splitPercentage": 20
+    },
+    "splitPercentage": 18
+  }
+}
