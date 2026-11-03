@@ -23,7 +23,8 @@ repository. The team's YOLO artwork-perception component is a separate interface
 | `src/car_drive/` | Motor, steering and manual-control nodes and tests |
 | `src/car_vision/` | Camera subscriptions and dashboard previews |
 | `dependencies.repos` | Pinned upstream F1TENTH VESC driver revision |
-| `docker/` | Dashboard image and Foxglove bridge source patch |
+| `docker/` | Dashboard image, VESC Tool dependency image and Foxglove bridge source patch |
+| `docs/VESC_TOOL_SETUP.md` | One-time VESC Tool installation for a new Jetson |
 | `extensions/erpm-limit/` | Foxglove slider and keyboard-panel source |
 | `dashboards/` | Dashboard layout, installation instructions and verification notes |
 | `tools/` | Startup helpers, dependency restoration and extension packaging |
@@ -96,8 +97,14 @@ Generated `.foxe` and `.zip` files are intentionally ignored by Git.
 
 The existing hardware helpers target the configured TRAMPA VESC 6 MkVI running
 firmware 7.00. They check its USB identity and rely on the locally built VESC Tool
-inside the `vesc-firmware-tools` container. That tool container and device setup
-are not provisioned by cloning this repository or building the dashboard image.
+inside the `vesc-firmware-tools` container.
+
+**On a new Jetson, follow [Install the VESC Tool container](docs/VESC_TOOL_SETUP.md)**
+before a hardware-driving session. The guide covers the dependency image,
+pinned source build, workspace/USB mappings, headless startup and an optional
+read-only controller check. These are separate installation steps; cloning
+the repository or building the dashboard image does not perform them automatically.
+Installing the tool does not flash firmware or repeat motor calibration.
 
 See [the drive documentation](src/car_drive/README.md) and
 [the command reference](COMMANDS.md) for the current Jetson setup. Recorded paths,

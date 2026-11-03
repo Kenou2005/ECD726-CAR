@@ -1,8 +1,25 @@
 Jetson and ROS command reference
 
-Updated 2026-10-14 for the working Foxglove keyboard/manual-driving setup.
+Updated 2026-11-03 with the new-Jetson VESC Tool installation guide.
 Workspace: /home/Waterway/ros2_ws. A plain-text copy is saved as COMMANDS.txt.
 ROS 2 Jazzy is installed in Docker containers, not directly on the Jetson host.
+
+New Jetson: one-time VESC Tool setup
+
+Before the first hardware-driving session on a new Jetson, follow
+Install the VESC Tool container (docs/VESC_TOOL_SETUP.md). It provides the
+dependency-image build, pinned VESC Tool 7.00 source build, USB/workspace mounts,
+headless checks and troubleshooting. Installing the tool does not update
+controller firmware or change saved calibration.
+
+From the repository root, the dependency-image build starts with:
+
+docker build -f docker/vesc-tool.Dockerfile \
+  -t waterway/vesc-tool-runtime:7.00 docker
+
+This image alone is not the completed installation: continue with the source,
+container-creation and compilation steps in docs/VESC_TOOL_SETUP.md. Existing
+working tool containers can be reused after verifying their mounts and binary.
 
 Start here: from stopped to manual driving
 
