@@ -1,0 +1,8 @@
+# Only the LiDAR package is required by the root-context LiDAR image.
+**
+!src/
+!src/car_lidar/
+!src/car_lidar/**
+src/car_lidar/**/__pycache__/
+src/car_lidar/**/.pytest_cache/
+src/car_lidar/**/*.egg-info/

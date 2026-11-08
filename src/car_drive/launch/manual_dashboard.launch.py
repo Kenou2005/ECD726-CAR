@@ -65,6 +65,7 @@ def start(context):
             '^/steering/status$', '^/steering/preview/servo_position$',
             '^/drive/preview/.*$', '^/drive/vesc/sensors/.*$',
             '^/dashboard/.*$', '^/camera_test$',
+            '^/scan$', '^/lidar/status$', '^/diagnostics$',
             '^/camera/camera/.*/camera_info$', '^/tf(_static)?$', '^/rosout$',
         ],
         'min_qos_depth': 1, 'max_qos_depth': 30,

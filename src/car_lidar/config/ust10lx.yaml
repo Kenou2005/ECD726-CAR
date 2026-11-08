@@ -1,0 +1,15 @@
+urg_node:
+  ros__parameters:
+    # 270 degrees, no clustering or scan skipping: nominal 40 Hz.
+    angle_min: -2.35619449
+    angle_max: 2.35619449
+    cluster: 1
+    skip: 0
+    publish_intensity: false
+    publish_multiecho: false
+    calibrate_time: false
+    default_user_latency: 0.0
+    error_limit: 4
+    diagnostics_tolerance: 0.05
+    diagnostics_window_time: 5.0
+    get_detailed_status: false

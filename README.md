@@ -8,11 +8,13 @@ NVIDIA Jetson Orin Nano with ROS inside Docker.
 - `car_drive`: guarded VESC motor and servo control, manual command handling,
   telemetry checks, command timeouts and stop/reset handling.
 - `car_vision`: RealSense colour/depth subscriptions and JPEG/H.264 previews.
+- `car_lidar`: Hokuyo UST-10LX Ethernet launch, sensor-only Docker image and
+  read-only scan viewing; physical sensor connection is still unverified.
 - Foxglove: Windows manual-driving dashboard, keyboard controls and a shared
   forward/reverse ERPM-limit slider.
 - Docker: reproducible manual-dashboard image with a restricted Foxglove bridge.
 
-Nav2 navigation, LiDAR integration, localization, MPPI control and autonomous
+Nav2 navigation, localization, MPPI control and autonomous
 obstacle avoidance are **proposed work**, not implemented capabilities of this
 repository. The team's YOLO artwork-perception component is a separate interface.
 
@@ -22,9 +24,11 @@ repository. The team's YOLO artwork-perception component is a separate interface
 | --- | --- |
 | `src/car_drive/` | Motor, steering and manual-control nodes and tests |
 | `src/car_vision/` | Camera subscriptions and dashboard previews |
+| `src/car_lidar/` | UST-10LX driver launch and scan-viewing configuration |
 | `dependencies.repos` | Pinned upstream F1TENTH VESC driver revision |
 | `docker/` | Dashboard image, VESC Tool dependency image and Foxglove bridge source patch |
 | `docs/VESC_TOOL_SETUP.md` | One-time VESC Tool installation for a new Jetson |
+| `docs/LIDAR_SETUP.md` | LiDAR switch/network connection, startup and Foxglove scans |
 | `extensions/erpm-limit/` | Foxglove slider and keyboard-panel source |
 | `dashboards/` | Dashboard layout, installation instructions and verification notes |
 | `tools/` | Startup helpers, dependency restoration and extension packaging |
@@ -95,6 +99,11 @@ Generated `.foxe` and `.zip` files are intentionally ignored by Git.
 
 ## Hardware-specific setup
 
+For the Hokuyo UST-10LX, follow [LiDAR setup](docs/LIDAR_SETUP.md). You can prepare
+its image before connecting the sensor with `bash tools/start_lidar.sh --build-only`.
+An Ethernet switch is supported; the LiDAR needs separate power and an address
+reachable from the Jetson. Its helper never changes host network settings.
+
 The existing hardware helpers target the configured TRAMPA VESC 6 MkVI running
 firmware 7.00. They check its USB identity and rely on the locally built VESC Tool
 inside the `vesc-firmware-tools` container.
@@ -139,4 +148,5 @@ environment; their package documentation describes those dependencies.
 
 Keep upstream dependency licenses intact. `car_drive` and the Foxglove extension
 declare Apache-2.0; `car_vision` still has a placeholder license declaration.
-No repository-wide license has been assigned by this import.
+`car_lidar` declares Apache-2.0; the packaged upstream `urg_node` retains its BSD
+license. No repository-wide license has been assigned by this import.
