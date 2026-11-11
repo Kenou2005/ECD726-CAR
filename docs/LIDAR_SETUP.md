@@ -1,8 +1,9 @@
 # Hokuyo UST-10LX setup
 
 The repository provides the `car_lidar` launch package and a separate Docker
-image using the official Jazzy `urg_node` driver. **Software is prepared;
-connection to this car's LiDAR and real scan quality have not been verified.**
+image using the official Jazzy `urg_node` driver. **Live Ethernet scans and
+Foxglove delivery were verified on 2026-11-10.** Mounting geometry, obstacle
+coverage and extended operation still need validation.
 This setup starts only the sensor and, optionally, a read-only Foxglove bridge.
 It does not start motor/steering nodes, configure the Jetson network, or enable
 autonomous driving.
@@ -21,9 +22,11 @@ near its configured discharge cutoff, so direct battery power is not assured
 throughout a session. See [Hokuyo's specifications](https://www.hokuyo-aut.jp/search/single.php?serial=167).
 
 The factory network settings are **192.168.0.10, TCP port 10940**. A previously
-configured unit may have a different address. The Jetson's current main Ethernet
-address is **10.17.78.70/23** on **enP8p1s0**; plugging both devices into a switch
-does not automatically put these addresses in the same IP subnet.
+configured unit may have a different address. At the 2026-11-10 live test, the
+Jetson's main Ethernet address was **192.168.1.190/24** on **enP8p1s0**. This
+address is assigned by the network and can change; inspect it each time.
+Plugging both devices into a switch or a router's LAN ports does not
+automatically put their addresses in the same IP subnet.
 
 When the unit is connected, first inspect the host without changing anything:
 
@@ -94,7 +97,7 @@ The bridge binds to the Jetson's Tailscale IPv4 address when available, otherwis
 address instead, or a different port:
 
 ```bash
-bash tools/start_lidar.sh --address 10.17.78.70 --bridge-port 8765
+bash tools/start_lidar.sh --address 192.168.1.190 --bridge-port 8765
 ```
 
 Only one bridge can listen on a given address/port. For scans alongside an
@@ -172,7 +175,31 @@ docker run --rm --network host waterway/ros2-lidar:jazzy bash -lc \
   'source /opt/ros/jazzy/setup.bash && source /opt/car_lidar_ws/install/setup.bash && python3 -m pytest -q /opt/car_lidar_ws/src/car_lidar/test'
 ```
 
-Passing these tests does not verify physical connectivity, mounting, timestamps,
-scan alignment or obstacle avoidance. Those checks are pending connection.
+Passing these synthetic tests does not verify physical connectivity, mounting,
+timestamps, scan alignment or obstacle avoidance. Check those on the vehicle.
+
+## First live hardware check — 2026-11-10
+
+The powered UST-10LX, device ID `B2232591`, responded at `192.168.0.10:10940`.
+Its read-only version query reported firmware `4.0.2-A` and SCIP 2.2. The Jetson
+retained its existing address and gateway; temporary `192.168.0.20/24` was added
+to `enP8p1s0` to reach the sensor through the router's LAN.
+
+The running driver produced `/scan` in frame `laser`, with 1,081 samples from
+−135° to +135°. A five-second subscriber check received 197 scans at 39.1 Hz;
+the driver's diagnostics reported 39.94 Hz against its 40 Hz target, streaming
+status and zero scan-retrieval errors. Real scans also reached the read-only
+Foxglove WebSocket at `ws://100.98.124.67:8765`.
+
+The driver diagnostic fields for firmware version/date contained `receive error.`
+despite the separate version query succeeding. This metadata-query issue has
+not been diagnosed; scan streaming worked during this short check. This was
+not an endurance test or a verification of mounting, range accuracy, time
+synchronization, obstacle coverage or navigation.
+
+The temporary address must be added again after reboot/network reconfiguration,
+or made persistent once the final network arrangement is chosen. Stopping the
+LiDAR container does not remove that host address. The startup helper itself
+does not configure it; follow the network instructions above when needed.
 
 Driver source and Jazzy support: [ros-drivers/urg_node, jazzy branch](https://github.com/ros-drivers/urg_node/tree/jazzy).

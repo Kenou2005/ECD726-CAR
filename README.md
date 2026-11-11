@@ -9,7 +9,8 @@ NVIDIA Jetson Orin Nano with ROS inside Docker.
   telemetry checks, command timeouts and stop/reset handling.
 - `car_vision`: RealSense colour/depth subscriptions and JPEG/H.264 previews.
 - `car_lidar`: Hokuyo UST-10LX Ethernet launch, sensor-only Docker image and
-  read-only scan viewing; physical sensor connection is still unverified.
+  read-only scan viewing; live scans verified on 2026-11-10. Mounting transforms
+  and obstacle coverage remain to be checked.
 - Foxglove: Windows manual-driving dashboard, keyboard controls and a shared
   forward/reverse ERPM-limit slider.
 - Docker: reproducible manual-dashboard image with a restricted Foxglove bridge.

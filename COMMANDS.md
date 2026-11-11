@@ -1,12 +1,13 @@
 # Jetson and ROS command reference
 
-Updated 2026-11-08 with Hokuyo UST-10LX preparation and startup.
+Updated 2026-11-10 after the first successful live Hokuyo UST-10LX scan test.
 Workspace: `/home/Waterway/ros2_ws`. A plain-text copy is saved as `COMMANDS.txt`.
 ROS 2 Jazzy is installed in Docker containers, not directly on the Jetson host.
 
 ## Hokuyo UST-10LX LiDAR
 
-Software is prepared; the physical sensor is not yet connected or verified.
+Live scans and Foxglove delivery were verified at approximately 40 Hz on
+2026-11-10. Mounting transforms and obstacle coverage remain to be checked.
 See [LiDAR setup](docs/LIDAR_SETUP.md) for separate power, Ethernet-switch/subnet
 configuration, mounting and the full Foxglove guide. These commands run on the
 Jetson host, from the repository root. They do not start drive nodes or change
@@ -31,6 +32,11 @@ connect Foxglove to the printed WebSocket URL, add a 3D panel, use fixed frame
 `laser` and enable `/scan`. The default sensor address is `192.168.0.10:10940`;
 an existing unit may have been reconfigured. The sensor and host need compatible
 IP addresses even when connected to the same switch.
+
+The live test used temporary `192.168.0.20/24` on the Jetson's `enP8p1s0`
+interface to reach the sensor. This address is lost after reboot/network
+reconfiguration. If it is missing, follow the network setup in
+`docs/LIDAR_SETUP.md` before starting the driver; the helper does not add it.
 
 ## New Jetson: one-time VESC Tool setup
 
