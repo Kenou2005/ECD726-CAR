@@ -1,6 +1,6 @@
 # Jetson and ROS command reference
 
-Updated 2026-11-10 after the first successful live Hokuyo UST-10LX scan test.
+Updated 2026-11-10 with the live Hokuyo UST-10LX test and Foxglove display setup.
 Workspace: `/home/Waterway/ros2_ws`. A plain-text copy is saved as `COMMANDS.txt`.
 ROS 2 Jazzy is installed in Docker containers, not directly on the Jetson host.
 
@@ -28,10 +28,16 @@ docker stop ros2-lidar
 ```
 
 Use only one of the two startup commands at a time. For the standalone viewer,
-connect Foxglove to the printed WebSocket URL, add a 3D panel, use fixed frame
-`laser` and enable `/scan`. The default sensor address is `192.168.0.10:10940`;
-an existing unit may have been reconfigured. The sensor and host need compatible
-IP addresses even when connected to the same switch.
+connect Foxglove to the printed WebSocket URL and add a 3D panel. In that panel's
+settings, **enable `/scan` under Topics first**, then select `laser` as the fixed
+and display frame. If the frame selector is empty, enable the scan before
+reopening it. For a clearer display, switch to the top-down 2D view, increase
+point size to 3–4 pixels and save the layout. More display settings are in
+`docs/LIDAR_SETUP.md`.
+
+The default sensor address is `192.168.0.10:10940`; an existing unit may have
+been reconfigured. The sensor and host need compatible IP addresses even when
+connected to the same switch.
 
 The live test used temporary `192.168.0.20/24` on the Jetson's `enP8p1s0`
 interface to reach the sensor. This address is lost after reboot/network

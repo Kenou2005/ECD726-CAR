@@ -124,9 +124,34 @@ docker run --rm --mount "type=bind,src=$PWD,dst=/ros2_ws" \
 ## Foxglove display and diagnostics
 
 In Windows Foxglove, use **Foxglove WebSocket** with the printed URL, e.g.
-`ws://100.98.124.67:8765`. Add a **3D** panel, select **laser** as its fixed frame
-and enable the **/scan** topic. Save this in your dashboard layout. Scan points
-should form the surrounding walls and any objects crossing the scan plane.
+`ws://100.98.124.67:8765`:
+
+1. Add a **3D** panel and open its settings.
+2. Under **Topics**, enable **/scan first** so the panel receives scan messages.
+3. Then open **Frame** and select **laser** as the fixed and display frame.
+4. Save the dashboard layout in Windows Foxglove.
+
+If the frame list is empty, check that `/scan` is enabled in this panel before
+reopening the frame selector. This ordering resolved the empty frame list during
+the live hardware check. Scan points should form the surrounding walls and any
+objects crossing the scan plane.
+
+For a clearer view of the 2D scan, try these display settings:
+
+| Setting | Suggested value |
+| --- | --- |
+| View | Toggle the panel's 3D view off for a top-down 2D view |
+| `/scan` point shape and size | Circle, 3–4 pixels |
+| `/scan` colour | Flat, bright cyan or green; opacity 1 |
+| `/scan` decay time | 0 for the current live scan |
+| Grid | Size 10, divisions 10, dark grey `#404040`, draw behind on |
+| Transform labels | Off to hide the large `laser` label |
+
+Alternatively, use the Turbo colour map with `range` as the colour field and
+fixed limits of 0–10 metres for a consistent distance colour scale. This changes
+the display colours, not the sensor's measurement range. These are suggested
+display settings; save the layout in Foxglove to retain them. See the
+[Foxglove 3D panel documentation](https://docs.foxglove.dev/docs/visualization/panels/3d).
 
 The standalone bridge is read-only: it offers no client publishing or service
 calls. It can display scans without the motor battery/VESC connection when the
